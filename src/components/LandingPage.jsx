@@ -33,6 +33,15 @@ export default function LandingPage({ preloadedBundle }) {
   const thankyouContainerRef = useRef(null);
   const [frameIndex, setFrameIndex] = useState(1);
   const [isReceptionImgLoaded, setIsReceptionImgLoaded] = useState(false);
+  const [showScrollPrompt, setShowScrollPrompt] = useState(true);
+
+  // Auto-hide the 2-second initial scroll cue overlay
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setShowScrollPrompt(false);
+    }, 2000);
+    return () => clearTimeout(timer);
+  }, []);
 
   // Inline RSVP Form State
   const [rsvpName, setRsvpName] = useState('');
@@ -829,26 +838,32 @@ export default function LandingPage({ preloadedBundle }) {
         />
       </div>
 
-      {/* Aesthetic top scroll hint at 25% from top (visible only on early frames) */}
+      {/* 2-Second Initial Scroll Cue: White low-opacity overlay with big up arrow & Scroll Up text */}
       <div
-        className={`absolute top-[24%] inset-x-0 flex flex-col items-center justify-center pointer-events-none transition-opacity duration-500 z-20 ${frameIndex > 35 ? 'opacity-0' : 'opacity-100'
-          }`}
+        className={`absolute inset-0 z-30 flex flex-col items-center justify-center bg-white/20 backdrop-blur-[0.5px] pointer-events-none transition-opacity duration-700 ${
+          showScrollPrompt && frameIndex <= 8 ? 'opacity-100' : 'opacity-0'
+        }`}
       >
-        <p className="font-cormorant italic font-bold text-[16px] sm:text-[18px] tracking-[0.2em] text-[#36441a] drop-shadow-[0_1px_3px_rgba(255,255,255,0.85)]">
-          Scroll down to begin our story
-        </p>
-        <svg
-          className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-[#36441a] mt-1.5 animate-bounce drop-shadow-[0_1px_2px_rgba(255,255,255,0.7)]"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.4"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="M12 19V5" />
-          <polyline points="5 12 12 5 19 12" />
-        </svg>
+        <div className="flex flex-col items-center justify-center">
+          {/* Big Up Arrow */}
+          <svg
+            className="w-16 h-16 sm:w-20 sm:h-20 text-white animate-bounce drop-shadow-[0_2px_14px_rgba(0,0,0,0.65)]"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M12 20V4" />
+            <polyline points="5 11 12 4 19 11" />
+          </svg>
+
+          {/* Scroll Up Text */}
+          <p className="font-cormorant italic font-bold text-2xl sm:text-3xl tracking-[0.25em] text-white mt-1 drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)] select-none">
+            Scroll Up
+          </p>
+        </div>
       </div>
 
       {/* Complete Wedding Invitation Card Overlay during Venue section (reveals line-by-line starting earlier at venue frame 75, disappears on frame 200) */}
