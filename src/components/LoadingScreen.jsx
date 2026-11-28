@@ -57,7 +57,7 @@ export default function LoadingScreen({
       {/* Background Image: loading.webp with high priority, instant load, and smooth fade-in */}
       <img
         src="/loading.webp"
-        alt="Alen & Ammu Wedding"
+        alt="Dr Jeswin & Dr Varna Wedding"
         fetchpriority="high"
         decoding="async"
         onLoad={() => {
@@ -66,9 +66,8 @@ export default function LoadingScreen({
             onLoadingImageReadyRef.current();
           }
         }}
-        className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-300 ${
-          imgLoaded ? 'opacity-100' : 'opacity-0'
-        }`}
+        className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-300 ${imgLoaded ? 'opacity-100' : 'opacity-0'
+          }`}
       />
 
       {/* Minimal 2D Text directly on the sky (approx. 14% to 35% from top) */}
@@ -80,7 +79,7 @@ export default function LoadingScreen({
 
         {/* Minimal Couple Names in Great Vibes font */}
         <h1 className="font-script text-[42px] min-[360px]:text-5xl sm:text-6xl text-stone-900 leading-tight">
-          Alen &amp; Ammu
+          Jeswin  &amp;  Varna
         </h1>
 
         {/* Minimal 2D Loading / Open Action */}

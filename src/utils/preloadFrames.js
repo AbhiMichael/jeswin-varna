@@ -5,7 +5,7 @@ export const TOTAL_FRAMES = TOTAL_LANDING_FRAMES + TOTAL_VENUE_FRAMES; // 600 to
 export const getLandingFrameUrl = (index) => {
   const clamped = Math.max(1, Math.min(TOTAL_LANDING_FRAMES, Math.round(index)));
   const num = clamped < 10 ? `0${clamped}` : `${clamped}`;
-  return `/landing/frame_${num}.webp`;
+  return `/landing2/frame_${num}.webp`;
 };
 
 export const getVenueFrameUrl = (index) => {

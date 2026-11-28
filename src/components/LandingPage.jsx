@@ -17,11 +17,11 @@ import {
 // Scroll frame 821 to 940: Smooth full-screen Thank You closing page after RSVP
 const TOTAL_SCROLL_FRAMES = 940;
 
-// Google Apps Script Web App URL for Sheet ID: 1bTVNuSTGGOsWoX_J9q1eJFiIGxNLfGVEFvzGT3Lkge0
+// Google Apps Script Web App URL for Dr Jeswin & Dr Varna RSVP Sheet
 // Set VITE_RSVP_SHEET_URL in .env or paste the deployed https://script.google.com/macros/s/.../exec URL below
 const RSVP_GOOGLE_SCRIPT_URL =
   import.meta.env.VITE_RSVP_SHEET_URL ||
-  'https://script.google.com/macros/s/AKfycbzwqCd3Mpee_yLnTeLgFID8yJnmufKuj7QOrj7xaVDGK4IrscuCAdIpSWOmRmFjOECi2g/exec';
+  'https://script.google.com/macros/s/AKfycbz8czr3f25YXHjodSpjAGHqz3cRqt9SaH84zS8D6y4d-rmw6PWJzwrPzwrfi41W0C65lA/exec';
 
 export default function LandingPage({ preloadedBundle }) {
   const containerRef = useRef(null);
@@ -33,15 +33,6 @@ export default function LandingPage({ preloadedBundle }) {
   const thankyouContainerRef = useRef(null);
   const [frameIndex, setFrameIndex] = useState(1);
   const [isReceptionImgLoaded, setIsReceptionImgLoaded] = useState(false);
-  const [showScrollPrompt, setShowScrollPrompt] = useState(true);
-
-  // Auto-hide the 2-second initial scroll cue overlay
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setShowScrollPrompt(false);
-    }, 2000);
-    return () => clearTimeout(timer);
-  }, []);
 
   // Inline RSVP Form State
   const [rsvpName, setRsvpName] = useState('');
@@ -53,7 +44,7 @@ export default function LandingPage({ preloadedBundle }) {
   const [isSubmittingRsvp, setIsSubmittingRsvp] = useState(false);
   const [rsvpSubmitted, setRsvpSubmitted] = useState(() => {
     try {
-      const saved = localStorage.getItem('alen_ammu_rsvp');
+      const saved = localStorage.getItem('jeswin_varna_rsvp');
       return saved ? JSON.parse(saved) : null;
     } catch {
       return null;
@@ -114,7 +105,7 @@ export default function LandingPage({ preloadedBundle }) {
 
       setRsvpSubmitted(submission);
       try {
-        localStorage.setItem('alen_ammu_rsvp', JSON.stringify(submission));
+        localStorage.setItem('jeswin_varna_rsvp', JSON.stringify(submission));
       } catch { }
       confetti({
         particleCount: 75,
@@ -566,7 +557,7 @@ export default function LandingPage({ preloadedBundle }) {
   const l2Opacity = l2In;
   const l2Y = (1 - l2In) * 6;
 
-  // Line 3: "CHURCH, MUVATTUPUZHA" (fades in quickly: frames 266 -> 276)
+  // Line 3: "CATHOLIC CHURCH, PALLIKKUNNU" (fades in quickly: frames 266 -> 276)
   const l3In = Math.min(1, Math.max(0, (frameIndex - 266) / 10));
   const l3Opacity = l3In;
   const l3Y = (1 - l3In) * 6;
@@ -594,7 +585,7 @@ export default function LandingPage({ preloadedBundle }) {
   const b2Opacity = b2In;
   const b2Y = (1 - b2In) * 6;
 
-  // Block 3: Groom (ALEN REJI + Parents + Sister) (frames 527 -> 534)
+  // Block 3: Groom (DR. JESWIN MANOJ) (frames 527 -> 534)
   const b3In = Math.min(1, Math.max(0, (frameIndex - 527) / 7));
   const b3Opacity = b3In;
   const b3Y = (1 - b3In) * 6;
@@ -604,7 +595,7 @@ export default function LandingPage({ preloadedBundle }) {
   const b4Opacity = b4In;
   const b4Y = (1 - b4In) * 6;
 
-  // Block 5: Bride (AMMU SANJAYAN + Parents + Brother) (frames 538 -> 545)
+  // Block 5: Bride (DR. VARNA VARGHESE + Parents) (frames 538 -> 545)
   const b5In = Math.min(1, Math.max(0, (frameIndex - 538) / 7));
   const b5Opacity = b5In;
   const b5Y = (1 - b5In) * 6;
@@ -678,7 +669,7 @@ export default function LandingPage({ preloadedBundle }) {
             </svg>
           </div>
 
-          {/* Line 2: "ST.THOMAS CATHEDRAL" */}
+          {/* Line 2: ST. MARY'S KNANAYA */}
           <h2
             className="font-cormorant italic font-bold text-[18px] min-[360px]:text-xl sm:text-2xl text-[#36441a] tracking-wide leading-none mt-2 select-none drop-shadow-[0_1px_2px_rgba(255,255,255,0.35)] transition-all duration-100 ease-out"
             style={{
@@ -686,10 +677,10 @@ export default function LandingPage({ preloadedBundle }) {
               transform: `translateY(${l2Y}px)`,
             }}
           >
-            ST. THOMAS ORTHODOX
+            ST. MARY'S KNANAYA
           </h2>
 
-          {/* Line 3: "CHURCH, MUVATTUPUZHA" */}
+          {/* Line 3: CATHOLIC CHURCH */}
           <h2
             className="font-cormorant italic font-bold text-[18px] min-[360px]:text-xl sm:text-2xl text-[#36441a] tracking-wide leading-none mt-1 select-none drop-shadow-[0_1px_2px_rgba(255,255,255,0.35)] transition-all duration-100 ease-out"
             style={{
@@ -697,18 +688,18 @@ export default function LandingPage({ preloadedBundle }) {
               transform: `translateY(${l3Y}px)`,
             }}
           >
-            SYRIAN CATHEDRAL,
+            CATHOLIC CHURCH,
           </h2>
 
-          {/* Line 4: Directions pill button */}
+          {/* Line 4: SREEPURAM, PALLIKKUNNU, KANNUR */}
           <h2
-            className="font-cormorant italic font-bold text-[18px] min-[360px]:text-xl sm:text-2xl text-[#36441a] tracking-wide leading-none mt-1 select-none drop-shadow-[0_1px_2px_rgba(255,255,255,0.35)] transition-all duration-100 ease-out"
+            className="font-cormorant italic font-bold text-[16px] min-[360px]:text-[18px] sm:text-xl text-[#36441a] tracking-wide leading-none mt-1 select-none drop-shadow-[0_1px_2px_rgba(255,255,255,0.35)] transition-all duration-100 ease-out"
             style={{
               opacity: l3Opacity,
               transform: `translateY(${l3Y}px)`,
             }}
           >
-            MUVATTUPUZHA
+            SREEPURAM, PALLIKKUNNU, KANNUR
           </h2>
           <div
             className="mt-3.5 transition-all duration-100 ease-out"
@@ -719,7 +710,7 @@ export default function LandingPage({ preloadedBundle }) {
             }}
           >
             <a
-              href="https://www.google.com/maps/search/?api=1&query=St.+Thomas+Cathedral+Church,+Muvattupuzha"
+              href="https://www.google.com/maps/search/?api=1&query=St.+Mary%27s+Knanaya+Catholic+Church,+Sreepuram,+Pallikkunnu,+Kannur"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 bg-[#384a1e] hover:bg-[#455b25] active:scale-95 text-white px-3.5 py-1.5 rounded-full shadow-[0_2px_8px_rgba(0,0,0,0.3)] transition-all cursor-pointer"
@@ -838,32 +829,26 @@ export default function LandingPage({ preloadedBundle }) {
         />
       </div>
 
-      {/* 2-Second Initial Scroll Cue: White low-opacity overlay with big up arrow & Scroll Up text */}
+      {/* Aesthetic top scroll hint at 25% from top (visible only on early frames) */}
       <div
-        className={`absolute inset-0 z-30 flex flex-col items-center justify-center bg-white/20 backdrop-blur-[0.5px] pointer-events-none transition-opacity duration-700 ${
-          showScrollPrompt && frameIndex <= 8 ? 'opacity-100' : 'opacity-0'
-        }`}
+        className={`absolute top-[24%] inset-x-0 flex flex-col items-center justify-center pointer-events-none transition-opacity duration-500 z-20 ${frameIndex > 35 ? 'opacity-0' : 'opacity-100'
+          }`}
       >
-        <div className="flex flex-col items-center justify-center">
-          {/* Big Up Arrow */}
-          <svg
-            className="w-16 h-16 sm:w-20 sm:h-20 text-white animate-bounce drop-shadow-[0_2px_14px_rgba(0,0,0,0.65)]"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.4"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M12 20V4" />
-            <polyline points="5 11 12 4 19 11" />
-          </svg>
-
-          {/* Scroll Up Text */}
-          <p className="font-cormorant italic font-bold text-2xl sm:text-3xl tracking-[0.25em] text-white mt-1 drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)] select-none">
-            Scroll Up
-          </p>
-        </div>
+        <p className="font-cormorant italic font-bold text-[16px] sm:text-[18px] tracking-[0.2em] text-[#36441a] drop-shadow-[0_1px_3px_rgba(255,255,255,0.85)]">
+          Scroll down to begin our story
+        </p>
+        <svg
+          className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-[#36441a] mt-1.5 animate-bounce drop-shadow-[0_1px_2px_rgba(255,255,255,0.7)]"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M12 19V5" />
+          <polyline points="5 12 12 5 19 12" />
+        </svg>
       </div>
 
       {/* Complete Wedding Invitation Card Overlay during Venue section (reveals line-by-line starting earlier at venue frame 75, disappears on frame 200) */}
@@ -967,102 +952,105 @@ export default function LandingPage({ preloadedBundle }) {
             </svg>
           </div>
 
-          {/* Block 2: Invitation Message (Bigger, bolder, clear & high-contrast) */}
+          {/* Block 2: Invitation Message (Bible verse + Blessings & Inviting Parents) */}
           <div
-            className="mb-2.5 sm:mb-3 max-w-[420px] transition-all duration-100 ease-out"
+            className="mb-2 sm:mb-2.5 max-w-[420px] transition-all duration-100 ease-out"
             style={{
               opacity: b2Opacity,
               transform: `translateY(${b2Y}px)`,
             }}
           >
-            <p className="font-cormorant text-base sm:text-lg font-bold text-[#0d1613] leading-relaxed">
-              We joyfully invite you to share in our<br />
-              happiness as we begin a new chapter<br />
-              together surrounded by your love and blessings.
+            {/* Bible Verse */}
+            <p className="font-cormorant italic text-[13px] sm:text-[14.5px] font-bold text-[#443825] leading-snug mb-1">
+              “Therefore, what God has joined together, let no one separate.”
+              <span className="block not-italic font-cinzel text-[8.5px] sm:text-[9.5px] font-extrabold tracking-[0.2em] text-[#7a5a22] mt-0.5 uppercase">
+                Mark 10:9
+              </span>
+            </p>
+
+            <p className="font-cormorant text-[11.5px] min-[360px]:text-[12.5px] sm:text-[13.5px] font-semibold text-[#0d1613] leading-snug">
+              With the abundant blessings of Almighty God,<br />
+              <strong className="font-bold text-[#141412] text-[12.5px] min-[360px]:text-[13.5px] sm:text-[14.5px]">Mrs Bessy Scaria &amp; Mr Manoj Jose</strong><br />
+              <span className="text-[10px] min-[360px]:text-[11px] sm:text-[12px] text-[#44403c] font-medium">Pullath House, Edakkom, Kannur, Kerala</span><br />
+              cordially invite you and your family to grace the joyous occasion of the Holy Matrimony of their beloved son
             </p>
           </div>
 
-          {/* Block 3: Groom (ALEN REJI - Bigger brown text + clear family details) */}
+          {/* Block 3: Groom (DR. JESWIN MANOJ) */}
           <div
-            className="mb-2 sm:mb-2.5 transition-all duration-100 ease-out"
+            className="mb-1.5 sm:mb-2 transition-all duration-100 ease-out"
             style={{
               opacity: b3Opacity,
               transform: `translateY(${b3Y}px)`,
             }}
           >
-            <h2 className="font-cinzel text-[21px] min-[360px]:text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-[0.15em] min-[360px]:tracking-[0.2em] text-[#9c7225] leading-none uppercase">
-              ALEN REJI
+            <h2 className="font-cinzel text-[19px] min-[360px]:text-[22px] sm:text-3xl md:text-4xl font-extrabold tracking-[0.14em] min-[360px]:tracking-[0.18em] text-[#9c7225] leading-none uppercase">
+              DR. JESWIN MANOJ
             </h2>
-            <p className="font-cormorant text-sm sm:text-[15px] font-bold text-[#0d1613] leading-normal mt-1">
-              Son of Reji Thomas &amp; Soly Reji
-            </p>
-            <p className="font-cormorant text-sm sm:text-[15px] font-bold text-[#0d1613] leading-normal mt-0.5">
-              Sister: Aleena Reji
-            </p>
           </div>
 
-          {/* Block 4: Connecting Ampersand "&" (Enlarged) */}
+          {/* Block 4: Connecting "with" */}
           <div
-            className="my-1 sm:my-1.5 transition-all duration-100 ease-out"
+            className="my-0.5 sm:my-1 transition-all duration-100 ease-out"
             style={{
               opacity: b4Opacity,
               transform: `translateY(${b4Y}px)`,
             }}
           >
-            <span className="font-cormorant italic font-extrabold text-2xl sm:text-3xl text-[#0d1613] leading-none">
-              &amp;
+            <span className="font-cormorant italic font-extrabold text-xl sm:text-2xl text-[#0d1613] leading-none">
+              with
             </span>
           </div>
 
-          {/* Block 5: Bride (AMMU SANJAYAN - Bigger brown text + clear family details) */}
+          {/* Block 5: Bride (DR. VARNA VARGHESE + Parents) */}
           <div
-            className="mb-3 sm:mb-3.5 transition-all duration-100 ease-out"
+            className="mb-2 sm:mb-2.5 transition-all duration-100 ease-out"
             style={{
               opacity: b5Opacity,
               transform: `translateY(${b5Y}px)`,
             }}
           >
-            <h2 className="font-cinzel text-[21px] min-[360px]:text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-[0.15em] min-[360px]:tracking-[0.2em] text-[#9c7225] leading-none uppercase">
-              AMMU SANJAYAN
+            <h2 className="font-cinzel text-[19px] min-[360px]:text-[22px] sm:text-3xl md:text-4xl font-extrabold tracking-[0.14em] min-[360px]:tracking-[0.18em] text-[#9c7225] leading-none uppercase">
+              DR. VARNA VARGHESE
             </h2>
-            <p className="font-cormorant text-sm sm:text-[15px] font-bold text-[#0d1613] leading-normal mt-1">
-              Daughter of Sanjayan Nair &amp; Bindu
+            <p className="font-cormorant text-xs min-[360px]:text-[13px] sm:text-[14px] font-bold text-[#0d1613] leading-normal mt-0.5">
+              D/o Mrs Beena K.J &amp; Mr Varghese K.M
             </p>
-            <p className="font-cormorant text-sm sm:text-[15px] font-bold text-[#0d1613] leading-normal mt-0.5">
-              Brother: Dr. Sachu Sanjayan
+            <p className="font-cormorant text-[10px] min-[360px]:text-[11px] sm:text-[12px] font-medium text-[#44403c] leading-normal mt-0.5">
+              Kadungamalayil House, Kurukkanmula, Mananthavady, Wayanad, Kerala
             </p>
           </div>
 
-          {/* Block 6: Floral Divider & "WEDDING" Header (Bigger & crisper) */}
+          {/* Block 6: Floral Divider & "HOLY MATRIMONY" Header */}
           <div
-            className="flex flex-col items-center justify-center w-full mb-2.5 sm:mb-3 transition-all duration-100 ease-out"
+            className="flex flex-col items-center justify-center w-full mb-1.5 sm:mb-2 transition-all duration-100 ease-out"
             style={{
               opacity: b6Opacity,
               transform: `translateY(${b6Y}px)`,
             }}
           >
             {/* Floral diamond ornament */}
-            <div className="flex items-center justify-center gap-2.5 mb-1.5">
-              <div className="h-[1.5px] w-14 sm:w-20 bg-gradient-to-r from-transparent to-[#9c7225]" />
-              <svg className="w-3.5 h-3.5 text-[#9c7225] fill-current" viewBox="0 0 24 24">
+            <div className="flex items-center justify-center gap-2 mb-1">
+              <div className="h-[1.5px] w-12 sm:w-16 bg-gradient-to-r from-transparent to-[#9c7225]" />
+              <svg className="w-3 h-3 text-[#9c7225] fill-current" viewBox="0 0 24 24">
                 <path d="M12 2L15 9L22 12L15 15L12 22L9 15L2 12L9 9L12 2Z" />
               </svg>
-              <div className="h-[1.5px] w-14 sm:w-20 bg-gradient-to-l from-transparent to-[#9c7225]" />
+              <div className="h-[1.5px] w-12 sm:w-16 bg-gradient-to-l from-transparent to-[#9c7225]" />
             </div>
 
-            {/* WEDDING with wings */}
-            <div className="flex items-center justify-center gap-3">
-              <div className="h-[1.5px] w-12 sm:w-16 bg-[#9c7225]/75" />
-              <h3 className="font-cinzel text-base sm:text-lg font-extrabold tracking-[0.32em] text-[#0d1613] uppercase leading-none">
-                WEDDING
+            {/* HOLY MATRIMONY with wings */}
+            <div className="flex items-center justify-center gap-2.5">
+              <div className="h-[1.5px] w-10 sm:w-14 bg-[#9c7225]/75" />
+              <h3 className="font-cinzel text-[13px] min-[360px]:text-sm sm:text-base font-extrabold tracking-[0.28em] text-[#0d1613] uppercase leading-none">
+                HOLY MATRIMONY
               </h3>
-              <div className="h-[1.5px] w-12 sm:w-16 bg-[#9c7225]/75" />
+              <div className="h-[1.5px] w-10 sm:w-14 bg-[#9c7225]/75" />
             </div>
           </div>
 
-          {/* Block 7: Date Badge (MONDAY | 11 | JANUARY 2027 + 2:00 PM - Bigger, bold & clear) */}
+          {/* Block 7: Date Badge (THURSDAY | 28 | JANUARY 2027 + 2:30 PM + Church Details) */}
           <div
-            className="flex flex-col items-center justify-center w-full mb-2 transition-all duration-100 ease-out"
+            className="flex flex-col items-center justify-center w-full mb-1 transition-all duration-100 ease-out"
             style={{
               opacity: b7Opacity,
               transform: `translateY(${b7Y}px)`,
@@ -1070,32 +1058,42 @@ export default function LandingPage({ preloadedBundle }) {
           >
             {/* Perfectly Symmetrical 3-Column Layout */}
             <div className="flex items-center justify-center gap-1.5 min-[360px]:gap-2 sm:gap-3 w-full max-w-[370px] px-1">
-              {/* Left Box: MONDAY (fixed symmetric width) */}
+              {/* Left Box: THURSDAY */}
               <div className="flex-1 max-w-[128px] sm:max-w-[144px] h-[34px] min-[360px]:h-[36px] sm:h-[40px] flex items-center justify-center border-[1.5px] border-[#9c7225] rounded-[2px] bg-white/80 shadow-sm">
-                <span className="font-cinzel text-[10.5px] min-[360px]:text-xs sm:text-[13px] font-extrabold text-[#0d1613] tracking-[0.18em] min-[360px]:tracking-[0.22em] uppercase whitespace-nowrap">
-                  MONDAY
+                <span className="font-cinzel text-[9.5px] min-[360px]:text-[11px] sm:text-[12.5px] font-extrabold text-[#0d1613] tracking-[0.14em] uppercase whitespace-nowrap">
+                  THURSDAY
                 </span>
               </div>
 
-              {/* Center Anchor: Big, bold serif numeral "11" in rich gold */}
+              {/* Center Anchor: Big, bold serif numeral "28" in rich gold */}
               <div className="w-13 min-[360px]:w-16 sm:w-20 flex items-center justify-center text-center shrink-0">
                 <span className="font-playfair text-5xl min-[360px]:text-6xl sm:text-7xl font-extrabold text-[#9c7225] leading-none select-none tracking-normal">
-                  11
+                  28
                 </span>
               </div>
 
-              {/* Right Box: JANUARY 2027 (exact same symmetric width as Left Box) */}
+              {/* Right Box: JANUARY 2027 */}
               <div className="flex-1 max-w-[128px] sm:max-w-[144px] h-[34px] min-[360px]:h-[36px] sm:h-[40px] flex items-center justify-center border-[1.5px] border-[#9c7225] rounded-[2px] bg-white/80 shadow-sm">
-                <span className="font-cinzel text-[9.5px] min-[360px]:text-[11px] sm:text-[12.5px] font-extrabold text-[#0d1613] tracking-[0.1em] min-[360px]:tracking-[0.14em] sm:tracking-[0.16em] uppercase whitespace-nowrap">
+                <span className="font-cinzel text-[9px] min-[360px]:text-[10.5px] sm:text-[12px] font-extrabold text-[#0d1613] tracking-[0.08em] min-[360px]:tracking-[0.12em] uppercase whitespace-nowrap">
                   JANUARY 2027
                 </span>
               </div>
             </div>
 
-            {/* Time: 2:00 PM (centered on exact same vertical axis, larger & clearer) */}
-            <p className="font-cinzel text-sm sm:text-base font-extrabold text-[#0d1613] tracking-[0.26em] mt-2 text-center">
-              2:00 PM
+            {/* Time: 2:30 PM */}
+            <p className="font-cinzel text-[13px] sm:text-base font-extrabold text-[#0d1613] tracking-[0.24em] mt-1.5 text-center">
+              2:30 PM
             </p>
+
+            {/* Church Venue Name & Location */}
+            <div className="mt-1 flex flex-col items-center text-center">
+              <p className="font-cinzel text-[10.5px] sm:text-[12px] font-bold text-[#141412] tracking-[0.07em] uppercase leading-tight">
+                St. Mary's Knanaya Catholic Church
+              </p>
+              <p className="font-cinzel text-[8.5px] sm:text-[9.5px] font-semibold text-[#57534e] tracking-[0.06em] uppercase mt-0.5 leading-tight">
+                Sreepuram, Pallikkunnu, Kannur
+              </p>
+            </div>
           </div>
         </div>
       )}
@@ -1132,7 +1130,7 @@ export default function LandingPage({ preloadedBundle }) {
         {/* Full-Page Reception Image (converted WebP with seamless bottom blend into RSVP grass) */}
         <img
           src="/reception.webp"
-          alt="Wedding Reception - Alen & Ammu"
+          alt="Wedding Reception - Dr Jeswin & Dr Varna"
           onLoad={() => setIsReceptionImgLoaded(true)}
           className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none z-10"
           style={{
@@ -1194,15 +1192,15 @@ export default function LandingPage({ preloadedBundle }) {
               <div className="h-[1px] w-6 sm:w-8 bg-[#b59251]/60" />
             </div>
 
-            {/* Champagne Pill Date Capsule + Center Crest Shield "11" + 5:30 PM */}
+            {/* Champagne Pill Date Capsule + Center Crest Shield "28" + 5:30 PM */}
             <div className="flex flex-col items-center justify-center w-full my-1">
               <div className="relative flex items-center justify-between w-full max-w-[266px] sm:max-w-[292px] h-[25px] sm:h-[27px] px-3 sm:px-3.5 rounded-full border border-[#b59251]/80 bg-white/55">
-                {/* Left: MONDAY */}
-                <span className="font-cinzel text-[8.5px] sm:text-[9.5px] font-extrabold text-[#141412] tracking-[0.14em] uppercase whitespace-nowrap">
-                  MONDAY
+                {/* Left: THURSDAY */}
+                <span className="font-cinzel text-[8px] sm:text-[9px] font-extrabold text-[#141412] tracking-[0.1em] uppercase whitespace-nowrap">
+                  THURSDAY
                 </span>
 
-                {/* Center Overlapping Gold Shield for "11" */}
+                {/* Center Overlapping Gold Shield for "28" */}
                 <div
                   className="w-11 sm:w-13 h-8 sm:h-9 rounded-xl border border-[#c9a259]/70 shadow-xs flex items-center justify-center shrink-0"
                   style={{
@@ -1210,7 +1208,7 @@ export default function LandingPage({ preloadedBundle }) {
                   }}
                 >
                   <span className="font-playfair text-[24px] sm:text-[28px] font-extrabold text-[#5c3e10] leading-none select-none tracking-tight">
-                    11
+                    28
                   </span>
                 </div>
 
@@ -1235,20 +1233,20 @@ export default function LandingPage({ preloadedBundle }) {
               <div className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#b59251]/60" />
             </div>
 
-            {/* Venue Details: C9 EVENT CENTER / BY C9 HOSPITALITY / Pin + Address */}
+            {/* Venue Details: WASAVA CLIFF HOUSE / BURNACHERRY, KANNUR, KERALA */}
             <div className="flex flex-col items-center text-center">
               <h4 className="font-cinzel text-[12.5px] sm:text-[14px] font-extrabold text-[#141412] tracking-[0.14em] uppercase leading-tight">
-                C9 EVENT CENTER
+                WASAVA CLIFF HOUSE
               </h4>
               <p className="font-cinzel text-[8.5px] sm:text-[9.5px] font-bold text-[#967028] tracking-[0.14em] uppercase mt-0.5 leading-tight">
-                BY C9 HOSPITALITY
+                WEDDING RECEPTION
               </p>
               <div className="flex items-center justify-center gap-1 mt-0.5">
                 <svg className="w-2.5 h-2.5 text-[#9c7225] shrink-0 fill-current" viewBox="0 0 24 24">
                   <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z" />
                 </svg>
                 <span className="font-cinzel text-[7px] sm:text-[7.5px] font-semibold text-[#2a2824] tracking-[0.07em] uppercase">
-                  PUTHUPPADY, MUVATTUPUZHA, KERALAM 686673
+                  BURNACHERRY, KANNUR, KERALA
                 </span>
               </div>
             </div>
@@ -1257,7 +1255,7 @@ export default function LandingPage({ preloadedBundle }) {
             <div className="w-full max-w-[300px] sm:max-w-[322px] flex flex-col items-center mt-2 mb-1 pointer-events-auto">
               {/* Row 1: Two Venue Info Pills with center vertical hairline */}
               <div className="flex items-center justify-between gap-2 w-full mb-1.5">
-                {/* Left Card: St. Thomas Cathedral */}
+                {/* Left Card: St. Mary's Knanaya Catholic Church */}
                 <div className="flex-1 rounded-full border border-[#b59251]/40 bg-[#faf7f0]/75 px-2.5 py-1 flex items-center justify-center gap-1.5">
                   <svg className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-[#9a7228] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M12 2v4M10 4h4" />
@@ -1265,34 +1263,34 @@ export default function LandingPage({ preloadedBundle }) {
                     <path d="M10 21v-6h4v6" />
                   </svg>
                   <span className="font-cormorant font-bold text-[10px] sm:text-[11px] leading-[1.08] text-[#1a1815] text-left">
-                    St. Thomas Orthodox
+                    St. Mary's Knanaya
                     <br />
-                    Syrian Cathedral
+                    Catholic Church
                   </span>
                 </div>
 
                 {/* Center Vertical Gold Line */}
                 <div className="w-[1px] h-7 bg-[#b59251]/45 shrink-0" />
 
-                {/* Right Card: C9 Event Center */}
+                {/* Right Card: Wasava Cliff House */}
                 <div className="flex-1 rounded-full border border-[#b59251]/40 bg-[#faf7f0]/75 px-2.5 py-1 flex items-center justify-center gap-1.5">
                   <svg className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-[#9a7228] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M3 21h18M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" />
                     <path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1M10 21v-3h4v3" />
                   </svg>
                   <span className="font-cormorant font-bold text-[10px] sm:text-[11px] leading-[1.08] text-[#1a1815] text-left">
-                    C9 Event
+                    Wasava Cliff
                     <br />
-                    Center
+                    House
                   </span>
                 </div>
               </div>
 
               {/* Row 2: Google Maps Action Buttons with Arrow */}
               <div className="flex items-center justify-between gap-4.5 w-full">
-                {/* Button 1: CATHEDRAL MAP -> */}
+                {/* Button 1: CHURCH MAP -> */}
                 <a
-                  href="https://www.google.com/maps/search/?api=1&query=St.+Thomas+Cathedral+Church,+Muvattupuzha"
+                  href="https://www.google.com/maps/search/?api=1&query=St.+Mary%27s+Knanaya+Catholic+Church,+Sreepuram,+Pallikkunnu,+Kannur"
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={(e) => e.stopPropagation()}
@@ -1302,7 +1300,7 @@ export default function LandingPage({ preloadedBundle }) {
                     <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z" />
                   </svg>
                   <span className="font-cinzel text-[7.5px] sm:text-[8px] font-bold tracking-[0.06em] uppercase whitespace-nowrap">
-                    CATHEDRAL MAP
+                    CHURCH MAP
                   </span>
                   <svg className="w-2.5 h-2.5 text-[#8c6725] shrink-0 group-hover:translate-x-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                     <line x1="5" y1="12" x2="19" y2="12" />
@@ -1312,7 +1310,7 @@ export default function LandingPage({ preloadedBundle }) {
 
                 {/* Button 2: RECEPTION MAP -> */}
                 <a
-                  href="https://www.google.com/maps/search/?api=1&query=C9+Event+Center+By+C9+Hospitality+Puthuppady+Muvattupuzha"
+                  href="https://www.google.com/maps/search/?api=1&query=Wasava+Cliff+House,+Burnacherry,+Kannur,+Kerala"
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={(e) => e.stopPropagation()}
@@ -1350,7 +1348,7 @@ export default function LandingPage({ preloadedBundle }) {
           <source srcSet="/rsvp.webp" type="image/webp" />
           <img
             src="/rsvp.png"
-            alt="RSVP - Alen & Ammu"
+            alt="RSVP - Dr Jeswin & Dr Varna"
             className="w-full h-full object-cover object-center pointer-events-none select-none"
             style={{
               maskImage: 'linear-gradient(to bottom, transparent 0%, black 12%, black 100%)',
@@ -1683,7 +1681,7 @@ export default function LandingPage({ preloadedBundle }) {
       >
         <img
           src="/thankyou.webp"
-          alt="Thank You - Alen & Ammu"
+          alt="Thank You - Dr Jeswin & Dr Varna"
           className="w-full h-full object-cover object-center pointer-events-none select-none"
           draggable={false}
         />
