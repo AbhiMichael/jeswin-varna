@@ -13,9 +13,17 @@ import {
 
 // Scroll frame 1 to 600: Landing (1-400) & Church Venue (401-600)
 // Scroll frame 601 to 720: Smooth sliding-up of the Reception page over the venue
-// Scroll frame 721 to 820: Smooth combined continuation showing Reception + RSVP seamlessly together
-// Scroll frame 821 to 940: Smooth full-screen Thank You closing page after RSVP
-const TOTAL_SCROLL_FRAMES = 940;
+// Scroll frame 721 to 830: Smooth combined continuation showing Reception + RSVP seamlessly together
+// Scroll frame 831 to 950: Full-screen "A Little Glimpse of Us" couple photo gallery slideshow
+// Scroll frame 951 to 1080: Smooth full-screen Thank You closing page after slideshow
+const TOTAL_SCROLL_FRAMES = 1080;
+
+const GLIMPSE_IMAGES = [
+  { id: 1, webp: '/1.webp', jpg: '/1.jpg', alt: 'Jeswin & Varna - Moments Together' },
+  { id: 2, webp: '/2.webp', jpg: '/2.jpg', alt: 'Jeswin & Varna - Cherished Memories' },
+  { id: 3, webp: '/3.webp', jpg: '/3.jpg', alt: 'Jeswin & Varna - Our Journey' },
+  { id: 4, webp: '/4.webp', jpg: '/4.jpg', alt: 'Jeswin & Varna - Better Together' },
+];
 
 // Google Apps Script Web App URL for Dr Jeswin & Dr Varna RSVP Sheet
 // Set VITE_RSVP_SHEET_URL in .env or paste the deployed https://script.google.com/macros/s/.../exec URL below
@@ -30,9 +38,58 @@ export default function LandingPage({ preloadedBundle }) {
   const beigeBackdropRef = useRef(null);
   const receptionDetailsRef = useRef(null);
   const rsvpDetailsRef = useRef(null);
+  const glimpseContainerRef = useRef(null);
   const thankyouContainerRef = useRef(null);
   const [frameIndex, setFrameIndex] = useState(1);
   const [isReceptionImgLoaded, setIsReceptionImgLoaded] = useState(false);
+
+  // Couple Glimpse Slideshow State
+  const [glimpseIndex, setGlimpseIndex] = useState(0);
+  const glimpseTouchStartXRef = useRef(0);
+  const glimpseTouchStartYRef = useRef(0);
+
+  const nextGlimpse = () => {
+    setGlimpseIndex((prev) => (prev + 1) % GLIMPSE_IMAGES.length);
+  };
+
+  const prevGlimpse = () => {
+    setGlimpseIndex((prev) => (prev - 1 + GLIMPSE_IMAGES.length) % GLIMPSE_IMAGES.length);
+  };
+
+  const handleGlimpseTouchStart = (e) => {
+    if (!e.touches || !e.touches[0]) return;
+    glimpseTouchStartXRef.current = e.touches[0].clientX;
+    glimpseTouchStartYRef.current = e.touches[0].clientY;
+  };
+
+  const handleGlimpseTouchEnd = (e) => {
+    if (!e.changedTouches || !e.changedTouches[0]) return;
+    const deltaX = e.changedTouches[0].clientX - glimpseTouchStartXRef.current;
+    const deltaY = e.changedTouches[0].clientY - glimpseTouchStartYRef.current;
+    if (Math.abs(deltaX) > 35 && Math.abs(deltaX) > Math.abs(deltaY) * 1.3) {
+      if (deltaX < 0) {
+        nextGlimpse();
+      } else {
+        prevGlimpse();
+      }
+    }
+  };
+
+  // Preload slideshow images on mount
+  useEffect(() => {
+    GLIMPSE_IMAGES.forEach((item) => {
+      const img = new Image();
+      img.src = item.webp;
+    });
+  }, []);
+
+  // Subtle auto-advance slideshow
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setGlimpseIndex((prev) => (prev + 1) % GLIMPSE_IMAGES.length);
+    }, 4500);
+    return () => clearInterval(timer);
+  }, []);
 
   // Inline RSVP Form State
   const [rsvpName, setRsvpName] = useState('');
@@ -235,6 +292,7 @@ export default function LandingPage({ preloadedBundle }) {
       const backdrop = beigeBackdropRef.current;
       const details = receptionDetailsRef.current;
       const rsvpDetails = rsvpDetailsRef.current;
+      const glimpseContainer = glimpseContainerRef.current;
       const thankyouContainer = thankyouContainerRef.current;
       if (!container) return;
 
@@ -252,9 +310,15 @@ export default function LandingPage({ preloadedBundle }) {
           rsvpDetails.style.transform = 'translate3d(0, 14px, 0)';
           rsvpDetails.style.pointerEvents = 'none';
         }
+        if (glimpseContainer) {
+          glimpseContainer.style.transform = 'translate3d(0, 100%, 0)';
+          glimpseContainer.style.visibility = 'hidden';
+          glimpseContainer.style.pointerEvents = 'none';
+        }
         if (thankyouContainer) {
           thankyouContainer.style.transform = 'translate3d(0, 100%, 0)';
           thankyouContainer.style.visibility = 'hidden';
+          thankyouContainer.style.pointerEvents = 'none';
         }
         return;
       }
@@ -262,10 +326,12 @@ export default function LandingPage({ preloadedBundle }) {
       container.style.visibility = 'visible';
       // Reception slide-in progress (frames 600 -> 720): 0 -> 1
       const receptionInProgress = Math.max(0, Math.min(1, (curr - 600) / 120));
-      // Combined continuation scroll (frames 720 -> 820): 0 -> 1
-      const rsvpScrollProgress = curr > 720 ? Math.max(0, Math.min(1, (curr - 720) / 100)) : 0;
-      // Thank You final page slide-in progress (frames 820 -> 940): 0 -> 1
-      const thankyouProgress = curr > 820 ? Math.max(0, Math.min(1, (curr - 820) / 120)) : 0;
+      // Combined continuation scroll (frames 720 -> 830): 0 -> 1
+      const rsvpScrollProgress = curr > 720 ? Math.max(0, Math.min(1, (curr - 720) / 110)) : 0;
+      // Glimpse slideshow page slide-in progress (frames 830 -> 950): 0 -> 1
+      const glimpseProgress = curr > 830 ? Math.max(0, Math.min(1, (curr - 830) / 120)) : 0;
+      // Thank You final page slide-in progress (frames 950 -> 1080): 0 -> 1
+      const thankyouProgress = curr > 950 ? Math.max(0, Math.min(1, (curr - 950) / 130)) : 0;
 
       // 100% (offscreen bottom) -> 0% (Reception full view) -> -51% (Unified Reception + RSVP One-Page composition)
       const translateY = (1 - receptionInProgress) * 100 - rsvpScrollProgress * 51;
@@ -301,18 +367,35 @@ export default function LandingPage({ preloadedBundle }) {
         rsvpDetails.style.opacity = rsvpOpacity.toFixed(3);
         rsvpDetails.style.transform = `translate3d(0, ${rsvpRise.toFixed(1)}px, 0)`;
         rsvpDetails.style.pointerEvents =
-          rsvpOpacity > 0.5 && thankyouProgress < 0.15 ? 'auto' : 'none';
+          rsvpOpacity > 0.5 && glimpseProgress < 0.15 ? 'auto' : 'none';
       }
 
-      // Smoothly slide Thank You full-screen image page up after RSVP section
+      // Smoothly slide Glimpse slideshow page up after RSVP section (830 -> 950)
+      if (glimpseContainer) {
+        if (curr <= 830) {
+          glimpseContainer.style.transform = 'translate3d(0, 100%, 0)';
+          glimpseContainer.style.visibility = 'hidden';
+          glimpseContainer.style.pointerEvents = 'none';
+        } else {
+          glimpseContainer.style.visibility = 'visible';
+          const glimpseTranslateY = (1 - glimpseProgress) * 100;
+          glimpseContainer.style.transform = `translate3d(0, ${glimpseTranslateY.toFixed(2)}%, 0)`;
+          glimpseContainer.style.pointerEvents =
+            glimpseProgress >= 0.85 && thankyouProgress < 0.15 ? 'auto' : 'none';
+        }
+      }
+
+      // Smoothly slide Thank You full-screen image page up after Glimpse section (950 -> 1080)
       if (thankyouContainer) {
-        if (curr <= 820) {
+        if (curr <= 950) {
           thankyouContainer.style.transform = 'translate3d(0, 100%, 0)';
           thankyouContainer.style.visibility = 'hidden';
+          thankyouContainer.style.pointerEvents = 'none';
         } else {
           thankyouContainer.style.visibility = 'visible';
           const tyTranslateY = (1 - thankyouProgress) * 100;
           thankyouContainer.style.transform = `translate3d(0, ${tyTranslateY.toFixed(2)}%, 0)`;
+          thankyouContainer.style.pointerEvents = thankyouProgress >= 0.85 ? 'auto' : 'none';
         }
       }
     };
@@ -1668,7 +1751,123 @@ export default function LandingPage({ preloadedBundle }) {
         </div>
       </div>
 
-      {/* THANK YOU PAGE: Final full-screen closing page sliding up smoothly after RSVP section (821-940) */}
+      {/* COUPLE GLIMPSE SLIDESHOW PAGE: Dedicated full-screen couple photo gallery before Thank You (831-950) */}
+      <div
+        ref={glimpseContainerRef}
+        className="absolute inset-0 w-full h-full z-[33] flex flex-col items-center justify-center py-6 px-4 sm:py-8 sm:px-6 overflow-hidden will-change-transform bg-gradient-to-b from-[#fbf8f3] via-[#f7f2ea] to-[#f2ebe0] text-stone-900 select-none pointer-events-none"
+        style={{
+          transform: 'translate3d(0, 100%, 0)',
+          visibility: 'hidden',
+          WebkitBackfaceVisibility: 'hidden',
+          backfaceVisibility: 'hidden',
+        }}
+        onTouchStart={handleGlimpseTouchStart}
+        onTouchEnd={handleGlimpseTouchEnd}
+      >
+        {/* Subtle decorative background ambient glow */}
+        <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_50%_35%,rgba(239,228,206,0.55)_0%,transparent_70%)]" />
+
+        <div className="relative z-10 w-full max-w-[380px] sm:max-w-[420px] mx-auto my-auto flex flex-col items-center justify-center">
+          {/* Header Typography matching reference image */}
+          <div className="text-center mb-3 sm:mb-4">
+            <p className="font-cinzel tracking-[0.28em] text-[10px] min-[360px]:text-[11px] sm:text-xs text-[#735e46] font-semibold uppercase">
+              A LITTLE GLIMPSE OF US
+            </p>
+            <h2 className="font-playfair text-[32px] min-[360px]:text-[36px] sm:text-[44px] font-bold tracking-tight text-[#14341e] leading-tight mt-1">
+              Better, together.
+            </h2>
+          </div>
+
+          {/* Arched Photo Frame matching reference image with layered borders */}
+          <div className="relative w-full px-2 sm:px-4 flex justify-center">
+            {/* Outer subtle shadow & warm border ring */}
+            <div className="p-1.5 sm:p-2 bg-gradient-to-b from-[#e5dac5] via-[#f4eee3] to-[#d8c8af] rounded-t-[144px] sm:rounded-t-[174px] rounded-b-[26px] sm:rounded-b-[30px] shadow-[0_16px_40px_rgba(20,32,22,0.14),0_2px_8px_rgba(0,0,0,0.06)]">
+              {/* Inner clean ivory bevel border */}
+              <div className="p-1 bg-[#ffffff] rounded-t-[138px] sm:rounded-t-[168px] rounded-b-[22px] sm:rounded-b-[26px] shadow-sm">
+                {/* Photo Viewport */}
+                <div className="relative w-[76vw] max-w-[310px] sm:max-w-[350px] aspect-[3/4.1] max-h-[50vh] sm:max-h-[55vh] rounded-t-[132px] sm:rounded-t-[162px] rounded-b-[18px] sm:rounded-b-[22px] overflow-hidden bg-[#e8ded0]">
+                  {GLIMPSE_IMAGES.map((img, idx) => {
+                    const isActive = idx === glimpseIndex;
+                    return (
+                      <picture
+                        key={img.id}
+                        className={`absolute inset-0 w-full h-full transition-all duration-700 ease-in-out transform ${
+                          isActive
+                            ? 'opacity-100 scale-100 z-10'
+                            : 'opacity-0 scale-105 pointer-events-none z-0'
+                        }`}
+                      >
+                        <source srcSet={img.webp} type="image/webp" />
+                        <img
+                          src={img.jpg}
+                          alt={img.alt}
+                          className="w-full h-full object-cover object-center select-none"
+                          draggable={false}
+                        />
+                      </picture>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Controls Bar matching reference image */}
+          <div className="mt-4 sm:mt-5 flex items-center justify-center gap-6 sm:gap-8 w-full">
+            {/* Left Circular Chevron Button */}
+            <button
+              type="button"
+              onClick={prevGlimpse}
+              className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/95 hover:bg-white text-[#14341e] shadow-[0_3px_12px_rgba(0,0,0,0.08),0_1px_3px_rgba(156,114,37,0.16)] border border-[#e3d5be] flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer"
+              aria-label="Previous Photo"
+            >
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.4" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+
+            {/* Central Decorative Motif: Thin gold lines + floral/heart ornament */}
+            <div className="flex items-center gap-2 sm:gap-3">
+              <div className="w-7 sm:w-10 h-[1.5px] bg-gradient-to-r from-transparent to-[#9c7225]/60" />
+              <svg className="w-4 h-4 text-[#9c7225] fill-current opacity-85" viewBox="0 0 24 24">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+              <div className="w-7 sm:w-10 h-[1.5px] bg-gradient-to-l from-transparent to-[#9c7225]/60" />
+            </div>
+
+            {/* Right Circular Chevron Button */}
+            <button
+              type="button"
+              onClick={nextGlimpse}
+              className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/95 hover:bg-white text-[#14341e] shadow-[0_3px_12px_rgba(0,0,0,0.08),0_1px_3px_rgba(156,114,37,0.16)] border border-[#e3d5be] flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer"
+              aria-label="Next Photo"
+            >
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.4" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+
+          {/* Slide Indicator Dots */}
+          <div className="mt-2.5 flex items-center justify-center gap-2">
+            {GLIMPSE_IMAGES.map((_, dotIdx) => (
+              <button
+                key={dotIdx}
+                type="button"
+                onClick={() => setGlimpseIndex(dotIdx)}
+                className={`transition-all duration-300 rounded-full cursor-pointer ${
+                  glimpseIndex === dotIdx
+                    ? 'w-6 h-1.5 bg-[#9c7225]'
+                    : 'w-1.5 h-1.5 bg-[#9c7225]/30 hover:bg-[#9c7225]/60'
+                }`}
+                aria-label={`Show slide ${dotIdx + 1}`}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* THANK YOU PAGE: Final full-screen closing page sliding up smoothly after Slideshow section (951-1080) */}
       <div
         ref={thankyouContainerRef}
         className="absolute inset-0 w-full h-full z-[35] overflow-hidden will-change-transform pointer-events-none"
