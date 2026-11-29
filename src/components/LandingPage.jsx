@@ -1,5 +1,6 @@
 import React, { useRef, useEffect, useState } from 'react';
 import confetti from 'canvas-confetti';
+import GlimpseFloralDecorations from './GlimpseFloralDecorations';
 import {
   TOTAL_LANDING_FRAMES,
   TOTAL_VENUE_FRAMES,
@@ -1766,6 +1767,9 @@ export default function LandingPage({ preloadedBundle }) {
       >
         {/* Subtle decorative background ambient glow */}
         <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_50%_35%,rgba(239,228,206,0.55)_0%,transparent_70%)]" />
+
+        {/* Romantic Wedding Floral & Leaf Botanical Decorations (Green foliage & yellow blossoms) */}
+        <GlimpseFloralDecorations />
 
         <div className="relative z-10 w-full max-w-[380px] sm:max-w-[420px] mx-auto my-auto flex flex-col items-center justify-center">
           {/* Header Typography matching reference image */}
