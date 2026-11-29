@@ -976,7 +976,7 @@ export default function LandingPage({ preloadedBundle }) {
             </p>
           </div>
 
-          {/* Block 3: Groom (DR. JESWIN MANOJ) */}
+          {/* Block 3: Groom (JESWIN MANOJ) */}
           <div
             className="mb-1.5 sm:mb-2 transition-all duration-100 ease-out"
             style={{
@@ -984,8 +984,8 @@ export default function LandingPage({ preloadedBundle }) {
               transform: `translateY(${b3Y}px)`,
             }}
           >
-            <h2 className="font-cinzel text-[19px] min-[360px]:text-[22px] sm:text-3xl md:text-4xl font-extrabold tracking-[0.14em] min-[360px]:tracking-[0.18em] text-[#9c7225] leading-none uppercase">
-              DR. JESWIN MANOJ
+            <h2 className="font-cinzel text-[23px] min-[360px]:text-[26px] sm:text-4xl md:text-5xl font-extrabold tracking-[0.14em] min-[360px]:tracking-[0.18em] text-[#9c7225] leading-none uppercase">
+              JESWIN MANOJ
             </h2>
           </div>
 
@@ -1002,7 +1002,7 @@ export default function LandingPage({ preloadedBundle }) {
             </span>
           </div>
 
-          {/* Block 5: Bride (DR. VARNA VARGHESE + Parents) */}
+          {/* Block 5: Bride (VARNA VARGHESE + Parents) */}
           <div
             className="mb-2 sm:mb-2.5 transition-all duration-100 ease-out"
             style={{
@@ -1010,8 +1010,8 @@ export default function LandingPage({ preloadedBundle }) {
               transform: `translateY(${b5Y}px)`,
             }}
           >
-            <h2 className="font-cinzel text-[19px] min-[360px]:text-[22px] sm:text-3xl md:text-4xl font-extrabold tracking-[0.14em] min-[360px]:tracking-[0.18em] text-[#9c7225] leading-none uppercase">
-              DR. VARNA VARGHESE
+            <h2 className="font-cinzel text-[23px] min-[360px]:text-[26px] sm:text-4xl md:text-5xl font-extrabold tracking-[0.14em] min-[360px]:tracking-[0.18em] text-[#9c7225] leading-none uppercase">
+              VARNA VARGHESE
             </h2>
             <p className="font-cormorant text-xs min-[360px]:text-[13px] sm:text-[14px] font-bold text-[#0d1613] leading-normal mt-0.5">
               D/o Mrs Beena K.J &amp; Mr Varghese K.M
