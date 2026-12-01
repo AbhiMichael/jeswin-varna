@@ -1059,7 +1059,7 @@ export default function LandingPage({ preloadedBundle }) {
             </p>
           </div>
 
-          {/* Block 3: Groom (JESWIN MANOJ) */}
+          {/* Block 3: Groom (Dr.JESWIN MANOJ) */}
           <div
             className="mb-1.5 sm:mb-2 transition-all duration-100 ease-out"
             style={{
@@ -1067,8 +1067,8 @@ export default function LandingPage({ preloadedBundle }) {
               transform: `translateY(${b3Y}px)`,
             }}
           >
-            <h2 className="font-cinzel text-[23px] min-[360px]:text-[26px] sm:text-4xl md:text-5xl font-extrabold tracking-[0.14em] min-[360px]:tracking-[0.18em] text-[#9c7225] leading-none uppercase">
-              JESWIN MANOJ
+            <h2 className="font-cinzel text-[clamp(18px,5.6vw,31px)] font-extrabold tracking-[0.08em] sm:tracking-[0.10em] whitespace-nowrap text-[#9c7225] leading-none uppercase">
+              Dr.JESWIN MANOJ
             </h2>
           </div>
 
@@ -1085,7 +1085,7 @@ export default function LandingPage({ preloadedBundle }) {
             </span>
           </div>
 
-          {/* Block 5: Bride (VARNA VARGHESE + Parents) */}
+          {/* Block 5: Bride (Dr.VARNA VARGHESE + Parents) */}
           <div
             className="mb-2 sm:mb-2.5 transition-all duration-100 ease-out"
             style={{
@@ -1093,8 +1093,8 @@ export default function LandingPage({ preloadedBundle }) {
               transform: `translateY(${b5Y}px)`,
             }}
           >
-            <h2 className="font-cinzel text-[23px] min-[360px]:text-[26px] sm:text-4xl md:text-5xl font-extrabold tracking-[0.14em] min-[360px]:tracking-[0.18em] text-[#9c7225] leading-none uppercase">
-              VARNA VARGHESE
+            <h2 className="font-cinzel text-[clamp(18px,5.6vw,31px)] font-extrabold tracking-[0.08em] sm:tracking-[0.10em] whitespace-nowrap text-[#9c7225] leading-none uppercase">
+              Dr.VARNA VARGHESE
             </h2>
             <p className="font-cormorant text-xs min-[360px]:text-[13px] sm:text-[14px] font-bold text-[#0d1613] leading-normal mt-0.5">
               D/o Mrs Beena K.J &amp; Mr Varghese K.M
@@ -1791,11 +1791,10 @@ export default function LandingPage({ preloadedBundle }) {
                     return (
                       <picture
                         key={img.id}
-                        className={`absolute inset-0 w-full h-full transition-all duration-700 ease-in-out transform ${
-                          isActive
-                            ? 'opacity-100 scale-100 z-10'
-                            : 'opacity-0 scale-105 pointer-events-none z-0'
-                        }`}
+                        className={`absolute inset-0 w-full h-full transition-all duration-700 ease-in-out transform ${isActive
+                          ? 'opacity-100 scale-100 z-10'
+                          : 'opacity-0 scale-105 pointer-events-none z-0'
+                          }`}
                       >
                         <source srcSet={img.webp} type="image/webp" />
                         <img
@@ -1830,7 +1829,7 @@ export default function LandingPage({ preloadedBundle }) {
             <div className="flex items-center gap-2 sm:gap-3">
               <div className="w-7 sm:w-10 h-[1.5px] bg-gradient-to-r from-transparent to-[#9c7225]/60" />
               <svg className="w-4 h-4 text-[#9c7225] fill-current opacity-85" viewBox="0 0 24 24">
-                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
               </svg>
               <div className="w-7 sm:w-10 h-[1.5px] bg-gradient-to-l from-transparent to-[#9c7225]/60" />
             </div>
@@ -1855,11 +1854,10 @@ export default function LandingPage({ preloadedBundle }) {
                 key={dotIdx}
                 type="button"
                 onClick={() => setGlimpseIndex(dotIdx)}
-                className={`transition-all duration-300 rounded-full cursor-pointer ${
-                  glimpseIndex === dotIdx
-                    ? 'w-6 h-1.5 bg-[#9c7225]'
-                    : 'w-1.5 h-1.5 bg-[#9c7225]/30 hover:bg-[#9c7225]/60'
-                }`}
+                className={`transition-all duration-300 rounded-full cursor-pointer ${glimpseIndex === dotIdx
+                  ? 'w-6 h-1.5 bg-[#9c7225]'
+                  : 'w-1.5 h-1.5 bg-[#9c7225]/30 hover:bg-[#9c7225]/60'
+                  }`}
                 aria-label={`Show slide ${dotIdx + 1}`}
               />
             ))}
