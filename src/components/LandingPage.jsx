@@ -19,11 +19,25 @@ import {
 const TOTAL_SCROLL_FRAMES = 1080;
 
 const GLIMPSE_IMAGES = [
-  { id: 1, webp: '/1.webp', jpg: '/1.jpg', alt: 'Jeswin & Varna - Moments Together' },
-  { id: 2, webp: '/2.webp', jpg: '/2.jpg', alt: 'Jeswin & Varna - Cherished Memories' },
-  { id: 3, webp: '/3.webp', jpg: '/3.jpg', alt: 'Jeswin & Varna - Our Journey' },
-  { id: 4, webp: '/4.webp', jpg: '/4.jpg', alt: 'Jeswin & Varna - Better Together' },
+  { id: 1, webp: '/1.webp', alt: 'Jeswin & Varna - Moments Together' },
+  { id: 2, webp: '/2.webp', alt: 'Jeswin & Varna - Engagement Welcome' },
+  { id: 3, webp: '/3.webp', alt: 'Jeswin & Varna - Cherished Memories' },
+  { id: 4, webp: '/4.webp', alt: 'Jeswin & Varna - Better Together' },
 ];
+
+// Wedding ceremony target: January 28, 2027 at 2:30 PM IST
+const WEDDING_TARGET_TIMESTAMP = new Date('2027-01-28T14:30:00+05:30').getTime();
+
+function getWeddingCountdown() {
+  const diff = Math.max(0, WEDDING_TARGET_TIMESTAMP - Date.now());
+  return {
+    days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+    hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
+    minutes: Math.floor((diff / (1000 * 60)) % 60),
+    seconds: Math.floor((diff / 1000) % 60),
+    isCompleted: diff === 0,
+  };
+}
 
 // Google Apps Script Web App URL for Dr Jeswin & Dr Varna RSVP Sheet
 // Set VITE_RSVP_SHEET_URL in .env or paste the deployed https://script.google.com/macros/s/.../exec URL below
@@ -88,6 +102,15 @@ export default function LandingPage({ preloadedBundle }) {
     const timer = setInterval(() => {
       setGlimpseIndex((prev) => (prev + 1) % GLIMPSE_IMAGES.length);
     }, 4500);
+    return () => clearInterval(timer);
+  }, []);
+
+  // Live Wedding Countdown State
+  const [countdown, setCountdown] = useState(getWeddingCountdown);
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCountdown(getWeddingCountdown());
+    }, 1000);
     return () => clearInterval(timer);
   }, []);
 
@@ -635,12 +658,12 @@ export default function LandingPage({ preloadedBundle }) {
   const l1Opacity = l1In;
   const l1Y = (1 - l1In) * 6;
 
-  // Line 2: "ST.THOMAS CATHEDRAL" (fades in quickly: frames 258 -> 268)
+  // Line 2: "ST. FRANCIS ASSISI" (fades in quickly: frames 258 -> 268)
   const l2In = Math.min(1, Math.max(0, (frameIndex - 258) / 10));
   const l2Opacity = l2In;
   const l2Y = (1 - l2In) * 6;
 
-  // Line 3: "CATHOLIC CHURCH, PALLIKKUNNU" (fades in quickly: frames 266 -> 276)
+  // Line 3: "SYRO-MALABAR CHURCH, MELECHOVVA, KANNUR" (fades in quickly: frames 266 -> 276)
   const l3In = Math.min(1, Math.max(0, (frameIndex - 266) / 10));
   const l3Opacity = l3In;
   const l3Y = (1 - l3In) * 6;
@@ -752,7 +775,7 @@ export default function LandingPage({ preloadedBundle }) {
             </svg>
           </div>
 
-          {/* Line 2: ST. MARY'S KNANAYA */}
+          {/* Line 2: ST. FRANCIS ASSISI */}
           <h2
             className="font-cormorant italic font-bold text-[18px] min-[360px]:text-xl sm:text-2xl text-[#36441a] tracking-wide leading-none mt-2 select-none drop-shadow-[0_1px_2px_rgba(255,255,255,0.35)] transition-all duration-100 ease-out"
             style={{
@@ -760,10 +783,10 @@ export default function LandingPage({ preloadedBundle }) {
               transform: `translateY(${l2Y}px)`,
             }}
           >
-            ST. MARY'S KNANAYA
+            ST. FRANCIS ASSISI
           </h2>
 
-          {/* Line 3: CATHOLIC CHURCH */}
+          {/* Line 3: SYRO-MALABAR CHURCH, */}
           <h2
             className="font-cormorant italic font-bold text-[18px] min-[360px]:text-xl sm:text-2xl text-[#36441a] tracking-wide leading-none mt-1 select-none drop-shadow-[0_1px_2px_rgba(255,255,255,0.35)] transition-all duration-100 ease-out"
             style={{
@@ -771,10 +794,10 @@ export default function LandingPage({ preloadedBundle }) {
               transform: `translateY(${l3Y}px)`,
             }}
           >
-            CATHOLIC CHURCH,
+            SYRO-MALABAR CHURCH,
           </h2>
 
-          {/* Line 4: SREEPURAM, PALLIKKUNNU, KANNUR */}
+          {/* Line 4: MELECHOVVA, KANNUR */}
           <h2
             className="font-cormorant italic font-bold text-[16px] min-[360px]:text-[18px] sm:text-xl text-[#36441a] tracking-wide leading-none mt-1 select-none drop-shadow-[0_1px_2px_rgba(255,255,255,0.35)] transition-all duration-100 ease-out"
             style={{
@@ -782,7 +805,7 @@ export default function LandingPage({ preloadedBundle }) {
               transform: `translateY(${l3Y}px)`,
             }}
           >
-            SREEPURAM, PALLIKKUNNU, KANNUR
+            MELECHOVVA, KANNUR
           </h2>
           <div
             className="mt-3.5 transition-all duration-100 ease-out"
@@ -793,7 +816,7 @@ export default function LandingPage({ preloadedBundle }) {
             }}
           >
             <a
-              href="https://www.google.com/maps/search/?api=1&query=St.+Mary%27s+Knanaya+Catholic+Church,+Sreepuram,+Pallikkunnu,+Kannur"
+              href="https://www.google.com/maps/search/?api=1&query=St.+Francis+Assisi+Syro-Malabar+Church,+Melechovva,+Kannur"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 bg-[#384a1e] hover:bg-[#455b25] active:scale-95 text-white px-3.5 py-1.5 rounded-full shadow-[0_2px_8px_rgba(0,0,0,0.3)] transition-all cursor-pointer"
@@ -1171,10 +1194,10 @@ export default function LandingPage({ preloadedBundle }) {
             {/* Church Venue Name & Location */}
             <div className="mt-1 flex flex-col items-center text-center">
               <p className="font-cinzel text-[10.5px] sm:text-[12px] font-bold text-[#141412] tracking-[0.07em] uppercase leading-tight">
-                St. Mary's Knanaya Catholic Church
+                St. Francis Assisi Syro-Malabar Church
               </p>
               <p className="font-cinzel text-[8.5px] sm:text-[9.5px] font-semibold text-[#57534e] tracking-[0.06em] uppercase mt-0.5 leading-tight">
-                Sreepuram, Pallikkunnu, Kannur
+                Melechovva, Kannur
               </p>
             </div>
           </div>
@@ -1338,17 +1361,17 @@ export default function LandingPage({ preloadedBundle }) {
             <div className="w-full max-w-[300px] sm:max-w-[322px] flex flex-col items-center mt-2 mb-1 pointer-events-auto">
               {/* Row 1: Two Venue Info Pills with center vertical hairline */}
               <div className="flex items-center justify-between gap-2 w-full mb-1.5">
-                {/* Left Card: St. Mary's Knanaya Catholic Church */}
+                {/* Left Card: St. Francis Assisi Syro-Malabar Church */}
                 <div className="flex-1 rounded-full border border-[#b59251]/40 bg-[#faf7f0]/75 px-2.5 py-1 flex items-center justify-center gap-1.5">
                   <svg className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-[#9a7228] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M12 2v4M10 4h4" />
                     <path d="M12 6L4 12v9h16v-9L12 6z" />
                     <path d="M10 21v-6h4v6" />
                   </svg>
-                  <span className="font-cormorant font-bold text-[10px] sm:text-[11px] leading-[1.08] text-[#1a1815] text-left">
-                    St. Mary's Knanaya
+                  <span className="font-cormorant font-bold text-[9.5px] sm:text-[10.5px] leading-[1.08] text-[#1a1815] text-left">
+                    St. Francis Assisi
                     <br />
-                    Catholic Church
+                    Syro-Malabar Church
                   </span>
                 </div>
 
@@ -1373,7 +1396,7 @@ export default function LandingPage({ preloadedBundle }) {
               <div className="flex items-center justify-between gap-4.5 w-full">
                 {/* Button 1: CHURCH MAP -> */}
                 <a
-                  href="https://www.google.com/maps/search/?api=1&query=St.+Mary%27s+Knanaya+Catholic+Church,+Sreepuram,+Pallikkunnu,+Kannur"
+                  href="https://www.google.com/maps/search/?api=1&query=St.+Francis+Assisi+Syro-Malabar+Church,+Melechovva,+Kannur"
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={(e) => e.stopPropagation()}
@@ -1754,7 +1777,7 @@ export default function LandingPage({ preloadedBundle }) {
       {/* COUPLE GLIMPSE SLIDESHOW PAGE: Dedicated full-screen couple photo gallery before Thank You (831-950) */}
       <div
         ref={glimpseContainerRef}
-        className="absolute inset-0 w-full h-full z-[33] flex flex-col items-center justify-center py-6 px-4 sm:py-8 sm:px-6 overflow-hidden will-change-transform bg-gradient-to-b from-[#fbf8f3] via-[#f7f2ea] to-[#f2ebe0] text-stone-900 select-none pointer-events-none"
+        className="absolute inset-0 w-full h-full z-[33] flex flex-col items-center justify-center py-4 px-4 sm:py-6 sm:px-6 overflow-hidden will-change-transform bg-gradient-to-b from-[#fbf8f3] via-[#f7f2ea] to-[#f2ebe0] text-stone-900 select-none pointer-events-none"
         style={{
           transform: 'translate3d(0, 100%, 0)',
           visibility: 'hidden',
@@ -1767,13 +1790,13 @@ export default function LandingPage({ preloadedBundle }) {
         {/* Subtle decorative background ambient glow */}
         <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_50%_35%,rgba(239,228,206,0.55)_0%,transparent_70%)]" />
 
-        <div className="relative z-10 w-full max-w-[380px] sm:max-w-[420px] mx-auto my-auto flex flex-col items-center justify-center">
+        <div className="relative z-10 w-full max-w-[380px] sm:max-w-[420px] mx-auto my-auto flex flex-col items-center justify-center short-screen-scale">
           {/* Header Typography matching reference image */}
-          <div className="text-center mb-3 sm:mb-4">
+          <div className="text-center mb-2.5 sm:mb-3">
             <p className="font-cinzel tracking-[0.28em] text-[10px] min-[360px]:text-[11px] sm:text-xs text-[#735e46] font-semibold uppercase">
               A LITTLE GLIMPSE OF US
             </p>
-            <h2 className="font-playfair text-[32px] min-[360px]:text-[36px] sm:text-[44px] font-bold tracking-tight text-[#14341e] leading-tight mt-1">
+            <h2 className="font-playfair text-[30px] min-[360px]:text-[34px] sm:text-[42px] font-bold tracking-tight text-[#14341e] leading-tight mt-0.5">
               Better, together.
             </h2>
           </div>
@@ -1781,29 +1804,28 @@ export default function LandingPage({ preloadedBundle }) {
           {/* Arched Photo Frame matching reference image with layered borders */}
           <div className="relative w-full px-2 sm:px-4 flex justify-center">
             {/* Outer subtle shadow & warm border ring */}
-            <div className="p-1.5 sm:p-2 bg-gradient-to-b from-[#e5dac5] via-[#f4eee3] to-[#d8c8af] rounded-t-[144px] sm:rounded-t-[174px] rounded-b-[26px] sm:rounded-b-[30px] shadow-[0_16px_40px_rgba(20,32,22,0.14),0_2px_8px_rgba(0,0,0,0.06)]">
+            <div className="p-1.5 sm:p-2 bg-gradient-to-b from-[#e5dac5] via-[#f4eee3] to-[#d8c8af] rounded-t-[136px] sm:rounded-t-[166px] rounded-b-[24px] sm:rounded-b-[28px] shadow-[0_16px_40px_rgba(20,32,22,0.14),0_2px_8px_rgba(0,0,0,0.06)]">
               {/* Inner clean ivory bevel border */}
-              <div className="p-1 bg-[#ffffff] rounded-t-[138px] sm:rounded-t-[168px] rounded-b-[22px] sm:rounded-b-[26px] shadow-sm">
+              <div className="p-1 bg-[#ffffff] rounded-t-[130px] sm:rounded-t-[160px] rounded-b-[20px] sm:rounded-b-[24px] shadow-sm">
                 {/* Photo Viewport */}
-                <div className="relative w-[76vw] max-w-[310px] sm:max-w-[350px] aspect-[3/4.1] max-h-[50vh] sm:max-h-[55vh] rounded-t-[132px] sm:rounded-t-[162px] rounded-b-[18px] sm:rounded-b-[22px] overflow-hidden bg-[#e8ded0]">
+                <div className="relative w-[70vw] max-w-[285px] sm:max-w-[330px] aspect-[3/4.05] max-h-[41vh] sm:max-h-[45vh] rounded-t-[124px] sm:rounded-t-[154px] rounded-b-[16px] sm:rounded-b-[20px] overflow-hidden bg-[#e8ded0]">
                   {GLIMPSE_IMAGES.map((img, idx) => {
                     const isActive = idx === glimpseIndex;
                     return (
-                      <picture
+                      <div
                         key={img.id}
                         className={`absolute inset-0 w-full h-full transition-all duration-700 ease-in-out transform ${isActive
                           ? 'opacity-100 scale-100 z-10'
                           : 'opacity-0 scale-105 pointer-events-none z-0'
                           }`}
                       >
-                        <source srcSet={img.webp} type="image/webp" />
                         <img
-                          src={img.jpg}
+                          src={img.webp}
                           alt={img.alt}
                           className="w-full h-full object-cover object-center select-none"
                           draggable={false}
                         />
-                      </picture>
+                      </div>
                     );
                   })}
                 </div>
@@ -1812,12 +1834,12 @@ export default function LandingPage({ preloadedBundle }) {
           </div>
 
           {/* Controls Bar matching reference image */}
-          <div className="mt-4 sm:mt-5 flex items-center justify-center gap-6 sm:gap-8 w-full">
+          <div className="mt-3 sm:mt-4 flex items-center justify-center gap-6 sm:gap-8 w-full">
             {/* Left Circular Chevron Button */}
             <button
               type="button"
               onClick={prevGlimpse}
-              className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/95 hover:bg-white text-[#14341e] shadow-[0_3px_12px_rgba(0,0,0,0.08),0_1px_3px_rgba(156,114,37,0.16)] border border-[#e3d5be] flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/95 hover:bg-white text-[#14341e] shadow-[0_3px_12px_rgba(0,0,0,0.08),0_1px_3px_rgba(156,114,37,0.16)] border border-[#e3d5be] flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer"
               aria-label="Previous Photo"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.4" viewBox="0 0 24 24">
@@ -1838,7 +1860,7 @@ export default function LandingPage({ preloadedBundle }) {
             <button
               type="button"
               onClick={nextGlimpse}
-              className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/95 hover:bg-white text-[#14341e] shadow-[0_3px_12px_rgba(0,0,0,0.08),0_1px_3px_rgba(156,114,37,0.16)] border border-[#e3d5be] flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/95 hover:bg-white text-[#14341e] shadow-[0_3px_12px_rgba(0,0,0,0.08),0_1px_3px_rgba(156,114,37,0.16)] border border-[#e3d5be] flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer"
               aria-label="Next Photo"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.4" viewBox="0 0 24 24">
@@ -1848,7 +1870,7 @@ export default function LandingPage({ preloadedBundle }) {
           </div>
 
           {/* Slide Indicator Dots */}
-          <div className="mt-2.5 flex items-center justify-center gap-2">
+          <div className="mt-2 flex items-center justify-center gap-2">
             {GLIMPSE_IMAGES.map((_, dotIdx) => (
               <button
                 key={dotIdx}
@@ -1861,6 +1883,34 @@ export default function LandingPage({ preloadedBundle }) {
                 aria-label={`Show slide ${dotIdx + 1}`}
               />
             ))}
+          </div>
+
+          {/* Wedding Countdown Timer — open floating fancy italic typography without boxes or borders */}
+          <div className="mt-3 sm:mt-4 w-full flex flex-col items-center">
+            <p className="font-script text-[22px] min-[360px]:text-[24px] sm:text-[26px] text-[#8a6829] leading-none mb-1.5">
+              {countdown.isCompleted ? 'Happily married, forever begins' : 'Counting down to forever'}
+            </p>
+
+            <div className="flex items-baseline justify-center gap-6 min-[360px]:gap-7 sm:gap-9">
+              {[
+                { label: 'Days', value: String(countdown.days).padStart(2, '0') },
+                { label: 'Hours', value: String(countdown.hours).padStart(2, '0') },
+                { label: 'Mins', value: String(countdown.minutes).padStart(2, '0') },
+                { label: 'Secs', value: String(countdown.seconds).padStart(2, '0') },
+              ].map((unit) => (
+                <div
+                  key={unit.label}
+                  className="flex flex-col items-center justify-center min-w-[42px] sm:min-w-[50px]"
+                >
+                  <span className="font-playfair italic font-semibold tabular-nums text-[28px] min-[360px]:text-[31px] sm:text-[36px] text-[#14341e] leading-none tracking-tight">
+                    {unit.value}
+                  </span>
+                  <span className="font-cormorant italic font-semibold text-[13px] min-[360px]:text-[14px] sm:text-[15px] tracking-wide text-[#735e46] mt-0.5 leading-none">
+                    {unit.label}
+                  </span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>
