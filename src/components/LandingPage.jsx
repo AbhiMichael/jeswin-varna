@@ -19,10 +19,9 @@ import {
 const TOTAL_SCROLL_FRAMES = 1080;
 
 const GLIMPSE_IMAGES = [
-  { id: 1, webp: '/1.webp', alt: 'Jeswin & Varna - Moments Together' },
-  { id: 2, webp: '/2.webp', alt: 'Jeswin & Varna - Engagement Welcome' },
-  { id: 3, webp: '/3.webp', alt: 'Jeswin & Varna - Cherished Memories' },
-  { id: 4, webp: '/4.webp', alt: 'Jeswin & Varna - Better Together' },
+  { id: 1, webp: '/1.webp', alt: 'Jeswin & Varna - Moments Together', objectPosition: '50% 18%' },
+  { id: 2, webp: '/2.webp', alt: 'Jeswin & Varna - Engagement Ring Exchange', objectPosition: '50% 35%' },
+  { id: 3, webp: '/3.webp', alt: 'Jeswin & Varna - Better Together', objectPosition: '50% 25%' },
 ];
 
 // Wedding ceremony target: January 28, 2027 at 2:30 PM IST
@@ -1822,7 +1821,8 @@ export default function LandingPage({ preloadedBundle }) {
                         <img
                           src={img.webp}
                           alt={img.alt}
-                          className="w-full h-full object-cover object-center select-none"
+                          className="w-full h-full object-cover select-none"
+                          style={{ objectPosition: img.objectPosition || 'center' }}
                           draggable={false}
                         />
                       </div>
