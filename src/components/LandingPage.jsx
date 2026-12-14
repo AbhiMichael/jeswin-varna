@@ -96,14 +96,6 @@ export default function LandingPage({ preloadedBundle }) {
     });
   }, []);
 
-  // Subtle auto-advance slideshow
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setGlimpseIndex((prev) => (prev + 1) % GLIMPSE_IMAGES.length);
-    }, 4500);
-    return () => clearInterval(timer);
-  }, []);
-
   // Live Wedding Countdown State
   const [countdown, setCountdown] = useState(getWeddingCountdown);
   useEffect(() => {
