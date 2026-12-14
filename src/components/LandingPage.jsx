@@ -19,7 +19,7 @@ import {
 const TOTAL_SCROLL_FRAMES = 1080;
 
 const GLIMPSE_IMAGES = [
-  { id: 1, webp: '/1.webp', alt: 'Jeswin & Varna - Moments Together', objectPosition: '50% 18%' },
+  { id: 1, webp: '/1.jpg', alt: 'Jeswin & Varna - Moments Together', objectPosition: '50% 25%' },
   { id: 2, webp: '/2.webp', alt: 'Jeswin & Varna - Engagement Ring Exchange', objectPosition: '50% 35%' },
   { id: 3, webp: '/3.webp', alt: 'Jeswin & Varna - Better Together', objectPosition: '50% 25%' },
 ];
@@ -941,7 +941,7 @@ export default function LandingPage({ preloadedBundle }) {
           stroke="currentColor"
           strokeWidth="2.4"
           strokeLinecap="round"
-          strokeLinejoin="round"
+          strokeLinejoin="round"  
         >
           <path d="M12 19V5" />
           <polyline points="5 12 12 5 19 12" />
